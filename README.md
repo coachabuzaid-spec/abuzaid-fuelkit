@@ -1,5 +1,5 @@
 # FuelKit — Coach Abuzaid Open Source Labs
-Experimental public alpha. Deterministic calculation helpers, not a diet prescription or medical advice. The Mifflin–St Jeor equation estimates resting energy expenditure in adults; it does not measure expenditure, account for all individual conditions, or support universal calorie targets. Activity factors are explicitly provided by the caller. Macro energy uses conventional 4/4/9 kcal/g factors, which are approximations and exclude alcohol/fiber-specific treatment. Human review and source verification are required before a stable release.
+Stable calculation API within the documented scope. Deterministic calculation helpers, not a diet prescription or medical advice. The Mifflin–St Jeor equation estimates resting energy expenditure in adults; it does not measure expenditure, account for all individual conditions, or support universal calorie targets. Activity factors are explicitly provided by the caller. Macro energy uses conventional 4/4/9 kcal/g factors, which are approximations and exclude alcohol/fiber-specific treatment. Human review remains required for individualized nutrition decisions.
 
 Node 20+, no runtime dependencies. Run `npm test`.
 ## API
@@ -10,7 +10,18 @@ Node 20+, no runtime dependencies. Run `npm test`.
 Do not use for children, pregnancy, clinical nutrition, or an eating disorder without qualified guidance. No prescription targets generated.
 
 ## Release status
-This repository is an early open-source preview by Coach Abuzaid Open Source Labs. The current functionality is deliberately limited to the documented scope. Passing unit tests is not evidence of clinical safety, security certification, browser compatibility or production readiness. No package has been published to npm. No guarantees are made.
+
+Stable deterministic adult resting-energy estimation and 4/4/9 macro arithmetic API. Mifflin-St Jeor is a population-derived estimate, not measured expenditure; activity multipliers and macro targets are caller inputs. No dietary prescription, clinical use, or independent scientific validation. Reference: https://pubmed.ncbi.nlm.nih.gov/2305711/
+
+Scope: stable public functions for the narrow documented API, not a certification of a complete application or independent security or clinical validation. Source logic unchanged from qualified alpha.3. Tested on Windows, Linux and macOS with Node 20, 22 and 24; Node 20 is a legacy compatibility test, use a currently supported runtime. Browser checks on Chrome, Edge, Firefox and WebKit; no claim of native device or email-client support.
+
+Qualification: https://github.com/coachabuzaid-spec/abuzaid-intelligent-training-system/actions/runs/47681002368
+
+Local source screening, artifact integrity and targeted adversarial checks passed. Future changes will follow semantic versioning for the documented API. No production guarantees. Use bounded inputs; callers own security boundaries and integration testing.
+
+Installation from this GitHub release: npm install https://github.com/coachabuzaid-spec/abuzaid-fuelkit/releases/download/v1.0.0/abuzaid-fuelkit-1.0.0.tgz
+Registry publication is separate and not yet confirmed.
+
 
 ## License and attribution
 Source code is licensed under Apache-2.0; see LICENSE and NOTICE. The Coach Abuzaid name and branding are not licensed for implying endorsement. Project website: https://coachabuzaid.uk.
@@ -18,8 +29,10 @@ Source code is licensed under Apache-2.0; see LICENSE and NOTICE. The Coach Abuz
 ## Alpha.3 changes
 Rejects non-finite resting energy calculations and includes TypeScript declarations. No new nutrition prescriptions or validated physiological ranges are implied.
 
-### Installation (after publication)
-`npm install abuzaid-fuelkit@0.1.0-alpha.3`
+### Installation
+`npm install https://github.com/coachabuzaid-spec/abuzaid-fuelkit/releases/download/v1.0.0/abuzaid-fuelkit-1.0.0.tgz`
+
+Registry publication is separate.
 
 ```js
 import { estimateRestingEnergy, estimateDailyEnergy } from 'abuzaid-fuelkit';
