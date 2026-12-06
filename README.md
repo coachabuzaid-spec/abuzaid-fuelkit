@@ -14,3 +14,15 @@ This repository is an early open-source preview by Coach Abuzaid Open Source Lab
 
 ## License and attribution
 Source code is licensed under Apache-2.0; see LICENSE and NOTICE. The Coach Abuzaid name and branding are not licensed for implying endorsement. Project website: https://coachabuzaid.uk.
+
+## Alpha.3 changes
+Rejects non-finite resting energy calculations and includes TypeScript declarations. No new nutrition prescriptions or validated physiological ranges are implied.
+
+### Installation (after publication)
+`npm install abuzaid-fuelkit@0.1.0-alpha.3`
+
+```js
+import { estimateRestingEnergy, estimateDailyEnergy } from 'abuzaid-fuelkit';
+const estimate = estimateRestingEnergy({weightKg:80,heightCm:180,ageYears:30,equationVariant:'male'});
+console.log(estimateDailyEnergy(estimate.kcal,1.5)); // illustrative adult calculation
+```
