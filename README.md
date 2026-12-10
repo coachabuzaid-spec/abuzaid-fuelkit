@@ -39,3 +39,5 @@ import { estimateRestingEnergy, estimateDailyEnergy } from 'abuzaid-fuelkit';
 const estimate = estimateRestingEnergy({weightKg:80,heightCm:180,ageYears:30,equationVariant:'male'});
 console.log(estimateDailyEnergy(estimate.kcal,1.5)); // illustrative adult calculation
 ```
+
+## 1.1.0-beta.1: macro budget audit. Compare caller-provided kcal target with 4/4/9 macro arithmetic, signed difference and explicit tolerance. This is a consistency check, not a dietary prescription or measured food energy; fiber, alcohol, labeling and other factors can differ.

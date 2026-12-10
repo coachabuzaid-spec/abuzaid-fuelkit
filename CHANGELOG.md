@@ -11,3 +11,5 @@ Rejects non-finite resting energy calculations and includes TypeScript declarati
 
 ## 0.1.0-alpha.2
 Initial public experimental release.
+
+## 1.1.0-beta.1 - Additive API and regression coverage; stable release preserved.

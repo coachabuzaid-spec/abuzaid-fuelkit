@@ -9,3 +9,10 @@ export function estimateRestingEnergy({weightKg,heightCm,ageYears,equationVarian
 export function estimateDailyEnergy(restingKcal,activityFactor){finite('restingKcal',restingKcal,1);finite('activityFactor',activityFactor,1,3);const kcal=restingKcal*activityFactor;if(!Number.isFinite(kcal))throw new RangeError('overflow');return {kcal,estimated:true,activityFactor};}
 export function macroEnergy({proteinG,carbsG,fatG}){finite('proteinG',proteinG,0);finite('carbsG',carbsG,0);finite('fatG',fatG,0);const kcal=4*proteinG+4*carbsG+9*fatG;if(!Number.isFinite(kcal))throw new RangeError('overflow');return kcal;}
 export function allocateMacros({energyKcal,proteinG,fatG}){finite('energyKcal',energyKcal,1);const remainder=energyKcal-macroEnergy({proteinG,carbsG:0,fatG});if(remainder<0)throw new RangeError('Protein and fat exceed energy budget');return {proteinG,fatG,carbsG:remainder/4,energyKcal};}
+
+// Audit a caller-specified target against recorded macros without inventing missing entries.
+export function auditMacroBudget({targetKcal,macros,toleranceKcal=1}){
+ finite('targetKcal',targetKcal,1);finite('toleranceKcal',toleranceKcal,0,100);
+ const actualKcal=macroEnergy(macros),deltaKcal=actualKcal-targetKcal;
+ return {targetKcal,actualKcal,deltaKcal,withinTolerance:Math.abs(deltaKcal)<=toleranceKcal,toleranceKcal,method:'4/4/9 arithmetic only'};
+}
