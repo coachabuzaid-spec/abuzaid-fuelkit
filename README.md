@@ -41,3 +41,9 @@ console.log(estimateDailyEnergy(estimate.kcal,1.5)); // illustrative adult calcu
 ```
 
 ## 1.1.0-beta.1: macro budget audit. Compare caller-provided kcal target with 4/4/9 macro arithmetic, signed difference and explicit tolerance. This is a consistency check, not a dietary prescription or measured food energy; fiber, alcohol, labeling and other factors can differ.
+
+## Practical example: nutrition-plan consistency
+
+Import auditMacroBudget from the released package. For a target of 2,000 kcal with 150 g protein, 200 g carbohydrate and 60 g fat, the 4/4/9 arithmetic totals 1,940 kcal. The result reports a -60 kcal difference rather than silently changing the meal plan. This is an arithmetic QA tool, not nutritional advice, measured food energy or a clinical validation.
+## Release candidate 1.1.0-rc.1
+Adds reproducible seeded property tests. Runtime implementation unchanged from beta. Prior stable release remains available. No production or clinical certification.
