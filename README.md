@@ -47,3 +47,6 @@ console.log(estimateDailyEnergy(estimate.kcal,1.5)); // illustrative adult calcu
 Import auditMacroBudget from the released package. For a target of 2,000 kcal with 150 g protein, 200 g carbohydrate and 60 g fat, the 4/4/9 arithmetic totals 1,940 kcal. The result reports a -60 kcal difference rather than silently changing the meal plan. This is an arithmetic QA tool, not nutritional advice, measured food energy or a clinical validation.
 ## Release candidate 1.1.0-rc.1
 Adds reproducible seeded property tests. Runtime implementation unchanged from beta. Prior stable release remains available. No production or clinical certification.
+
+## Scoped 1.1.0 release preparation
+Tested on Node 22 and 24. Stable means the documented API scope only; not clinical, accessibility or production-site certification. Release is distributed as a GitHub archive, not an npm registry publication. Existing v1.0.0 remains available for rollback.
